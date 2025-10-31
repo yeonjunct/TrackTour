@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track Tour - Explore Jogja, Create Memories</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        overflow-x: hidden;
+        background: #f8f9fa;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: #555;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #ff6b6b;
+      }
+
+      /* Carousel/Jumbotron */
+      .carousel-container {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+        margin-top: 0;
+      }
+
+      .carousel-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .carousel-slide.active {
+        opacity: 1;
+      }
+
+      .carousel-slide::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+      }
+
+      .slide1 {
+        background: linear-gradient(
+            135deg,
+            rgba(123, 163, 199, 0.6),
+            rgba(157, 190, 187, 0.6)
+          ),
+          url("https://images.unsplash.com/photo-1612158515005-8d7b5c9c5d2d?w=1920");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .slide2 {
+        background: linear-gradient(
+            135deg,
+            rgba(157, 190, 187, 0.6),
+            rgba(168, 199, 168, 0.6)
+          ),
+          url("https://images.unsplash.com/photo-1589902247118-7a83a0d9c8f4?w=1920");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .slide3 {
+        background: linear-gradient(
+            135deg,
+            rgba(168, 199, 168, 0.6),
+            rgba(196, 211, 184, 0.6)
+          ),
+          url("https://images.unsplash.com/photo-1576487248801-d1b3a6a5f221?w=1920");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .carousel-content {
+        position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 10%;
+        z-index: 2;
+      }
+
+      .carousel-content h1 {
+        font-size: 4rem;
+        color: #fff;
+        margin-bottom: 1rem;
+        text-shadow: 3px 3px 20px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .carousel-content p {
+        font-size: 1.5rem;
+        color: #fff;
+        margin-bottom: 2rem;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      .tagline {
+        font-size: 1.8rem;
+        font-style: italic;
+        margin-bottom: 2rem;
+        animation: fadeInUp 1s ease-out 0.5s both;
+      }
+
+      .cta-button {
+        padding: 1.2rem 3rem;
+        background: linear-gradient(135deg, #7ba3c7, #9dbebb);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        animation: fadeInUp 1s ease-out 0.7s both;
+        box-shadow: 0 10px 30px rgba(123, 163, 199, 0.3);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(123, 163, 199, 0.4);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Icon animation */
+      .adventure-icon {
+        font-size: 3rem;
+        animation: bounce 2s ease-in-out infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      /* Destinations Section */
+      .section {
+        padding: 5rem 10%;
+        background: #fff;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #7ba3c7, #9dbebb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: #666;
+        font-size: 1.2rem;
+        margin-bottom: 3rem;
+      }
+
+      .destinations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .destination-card {
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .destination-card::after {
+        content: "Click for details →";
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(123, 163, 199, 0.9);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .destination-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(123, 163, 199, 0.2);
+      }
+
+      .destination-card:hover::after {
+        opacity: 1;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        animation: fadeIn 0.3s;
+      }
+
+      .modal.active {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 30px;
+        max-width: 900px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: slideUp 0.4s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal-header {
+        position: relative;
+        height: 300px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 30px 30px 0 0;
+      }
+
+      .modal-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.7) 100%
+        );
+      }
+
+      .modal-title {
+        position: absolute;
+        bottom: 2rem;
+        left: 2rem;
+        color: white;
+        font-size: 2.5rem;
+        z-index: 2;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        z-index: 3;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .close-modal:hover {
+        background: white;
+        transform: rotate(90deg);
+      }
+
+      .modal-body {
+        padding: 2rem;
+      }
+
+      .modal-section {
+        margin-bottom: 2rem;
+      }
+
+      .modal-section h3 {
+        font-size: 1.5rem;
+        color: #ff6b6b;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .modal-section p,
+      .modal-section ul {
+        color: #666;
+        line-height: 1.8;
+        font-size: 1.05rem;
+      }
+
+      .modal-section ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .modal-section ul li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+      }
+
+      .modal-section ul li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #4ecdc4;
+        font-weight: bold;
+      }
+
+      .modal-cta {
+        background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 1rem;
+        transition: all 0.3s;
+      }
+
+      .modal-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .info-box {
+        background: linear-gradient(135deg, #fff5e6, #e6f9ff);
+        padding: 1rem;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      .info-box-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .info-box-label {
+        font-size: 0.9rem;
+        color: #999;
+        margin-bottom: 0.3rem;
+      }
+
+      .info-box-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+      }
+
+      .destination-image {
+        width: 100%;
+        height: 250px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .destination-content {
+        padding: 1.5rem;
+      }
+
+      .destination-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.8rem;
+        color: #333;
+      }
+
+      .destination-content p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .destination-tag {
+        display: inline-block;
+        padding: 0.3rem 1rem;
+        background: linear-gradient(135deg, #c4d7e0, #a8c7a8);
+        color: #fff;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      /* Services Section */
+      .services-section {
+        background: linear-gradient(135deg, #f5f9fa 0%, #e8f4f8 100%);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: #fff;
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s;
+      }
+
+      .service-card:hover {
+        transform: scale(1.05);
+      }
+
+      .service-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .service-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #7ba3c7;
+      }
+
+      .service-card p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Booking Section */
+      .booking-section {
+        background: linear-gradient(135deg, #9dbebb 0%, #a8c7a8 100%);
+        color: #fff;
+      }
+
+      .booking-section .section-title {
+        color: #fff;
+        background: none;
+        -webkit-background-clip: unset;
+        -webkit-text-fill-color: unset;
+      }
+
+      .booking-section .section-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .booking-container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 3rem;
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e6f9ff;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+        font-family: inherit;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #7ba3c7;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(135deg, #7ba3c7, #9dbebb);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 1rem;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(123, 163, 199, 0.4);
+      }
+
+      /* Info Section */
+      .info-section {
+        background: #fff;
+        text-align: center;
+      }
+
+      .info-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .info-card {
+        background: linear-gradient(135deg, #fff5e6, #e6f9ff);
+        padding: 2rem;
+        border-radius: 20px;
+      }
+
+      .info-card h3 {
+        font-size: 1.3rem;
+        color: #ff6b6b;
+        margin-bottom: 1rem;
+      }
+
+      .info-card p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, #7ba3c7, #9dbebb);
+        color: #fff;
+        text-align: center;
+        padding: 3rem 2rem;
+      }
+
+      footer p {
+        margin: 0.5rem 0;
+        font-size: 1.1rem;
+      }
+
+      .footer-tagline {
+        font-size: 1.3rem;
+        font-style: italic;
+        margin-top: 1rem;
+        opacity: 0.9;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .carousel-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .carousel-content p {
+          font-size: 1.2rem;
+        }
+
+        .tagline {
+          font-size: 1.3rem;
+        }
+
+        .section {
+          padding: 3rem 5%;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .booking-container {
+          padding: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">🗺️ Track Tour</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </nav>
+
+    <!-- Carousel/Jumbotron -->
+    <div class="carousel-container" id="home">
+      <div class="carousel-slide slide1 active">
+        <div class="carousel-content">
+          <div class="adventure-icon">🏝️</div>
+          <h1>Discover Yogyakarta</h1>
+          <p class="tagline">Explore Jogja, Create Memories</p>
+          <a href="#booking" class="cta-button">Start Your Adventure</a>
+        </div>
+      </div>
+      <div class="carousel-slide slide2">
+        <div class="carousel-content">
+          <div class="adventure-icon">🌄</div>
+          <h1>Natural Wonders Await</h1>
+          <p class="tagline">From Beaches to Mountains</p>
+          <a href="#destinations" class="cta-button">Explore Destinations</a>
+        </div>
+      </div>
+      <div class="carousel-slide slide3">
+        <div class="carousel-content">
+          <div class="adventure-icon">🏛️</div>
+          <h1>Cultural Heritage Tours</h1>
+          <p class="tagline">Experience History & Tradition</p>
+          <a href="#booking" class="cta-button">Book Your Tour</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Destinations Section -->
+    <section class="section" id="destinations">
+      <h2 class="section-title">Popular Destinations</h2>
+      <p class="section-subtitle">
+        Explore the best of Yogyakarta with our curated tours
+      </p>
+      <div class="destinations-grid">
+        <div class="destination-card" onclick="openModal('keraton')">
+          <div
+            class="destination-image"
+            style="
+              background-image: linear-gradient(
+                  135deg,
+                  rgba(196, 215, 224, 0.3),
+                  rgba(168, 199, 200, 0.3)
+                ),
+                url('https://images.unsplash.com/photo-1612158515005-8d7b5c9c5d2d?w=800');
+            "
+          ></div>
+          <div class="destination-content">
+            <h3>Keraton Yogyakarta</h3>
+            <p>
+              Experience the royal palace of Yogyakarta Sultan. Dive into
+              Javanese culture and witness traditional ceremonies in this living
+              palace.
+            </p>
+            <span class="destination-tag">Cultural</span>
+          </div>
+        </div>
+
+        <div class="destination-card" onclick="openModal('prambanan')">
+          <div
+            class="destination-image"
+            style="
+              background-image: linear-gradient(
+                  135deg,
+                  rgba(212, 196, 224, 0.3),
+                  rgba(184, 168, 200, 0.3)
+                ),
+                url('https://images.unsplash.com/photo-1576487248801-d1b3a6a5f221?w=800');
+            "
+          ></div>
+          <div class="destination-content">
+            <h3>Candi Prambanan</h3>
+            <p>
+              Marvel at the stunning 9th-century Hindu temple complex, a UNESCO
+              World Heritage site with intricate stone carvings.
+            </p>
+            <span class="destination-tag">Historical</span>
+          </div>
+        </div>
+
+        <div class="destination-card" onclick="openModal('parangtritis')">
+          <div
+            class="destination-image"
+            style="
+              background-image: linear-gradient(
+                  135deg,
+                  rgba(168, 199, 216, 0.3),
+                  rgba(143, 179, 200, 0.3)
+                ),
+                url('https://images.unsplash.com/photo-1601268586672-5cdbf81251ab?w=800');
+            "
+          ></div>
+          <div class="destination-content">
+            <h3>Pantai Parangtritis</h3>
+            <p>
+              Relax at Yogyakarta's most famous beach with black sand, mystical
+              legends, and breathtaking sunset views.
+            </p>
+            <span class="destination-tag">Beach</span>
+          </div>
+        </div>
+
+        <div class="destination-card" onclick="openModal('pinus')">
+          <div
+            class="destination-image"
+            style="
+              background-image: linear-gradient(
+                  135deg,
+                  rgba(168, 199, 168, 0.3),
+                  rgba(143, 179, 152, 0.3)
+                ),
+                url('https://images.unsplash.com/photo-1589902247118-7a83a0d9c8f4?w=800');
+            "
+          ></div>
+          <div class="destination-content">
+            <h3>Hutan Pinus Mangunan</h3>
+            <p>
+              Escape to the serene pine forest with Instagram-worthy spots and
+              fresh mountain air perfect for nature lovers.
+            </p>
+            <span class="destination-tag">Nature</span>
+          </div>
+        </div>
+
+        <div class="destination-card" onclick="openModal('heha')">
+          <div
+            class="destination-image"
+            style="
+              background-image: linear-gradient(
+                  135deg,
+                  rgba(157, 190, 187, 0.3),
+                  rgba(132, 169, 165, 0.3)
+                ),
+                url('https://images.unsplash.com/photo-1627321449401-34dcf678fb75?w=800');
+            "
+          ></div>
+          <div class="destination-content">
+            <h3>HeHa Ocean View</h3>
+            <p>
+              Enjoy panoramic ocean views from this modern attraction featuring
+              sky dining and various photo spots.
+            </p>
+            <span class="destination-tag">Adventure</span>
+          </div>
+        </div>
+
+        <div class="destination-card" onclick="openModal('malioboro')">
+          <div
+            class="destination-image"
+            style="
+              background-image: linear-gradient(
+                  135deg,
+                  rgba(224, 196, 168, 0.3),
+                  rgba(200, 176, 152, 0.3)
+                ),
+                url('https://images.unsplash.com/photo-1601455763559-1a1d09b030b0?w=800');
+            "
+          ></div>
+          <div class="destination-content">
+            <h3>Jalan Malioboro</h3>
+            <p>
+              Shop for souvenirs, taste local street food, and immerse yourself
+              in the vibrant heart of Yogyakarta's city life.
+            </p>
+            <span class="destination-tag">Urban</span>
+          </div>
+        </div>
+
+        <div class="destination-card" onclick="openModal('alun-alun')">
+          <div
+            class="destination-image"
+            style="
+              background-image: linear-gradient(
+                  135deg,
+                  rgba(184, 196, 216, 0.3),
+                  rgba(160, 176, 200, 0.3)
+                ),
+                url('https://images.unsplash.com/photo-1587314561279-b6a4e6b1fdf6?w=800');
+            "
+          ></div>
+          <div class="destination-content">
+            <h3>Alun-Alun Selatan</h3>
+            <p>
+              Experience the magical night atmosphere with colorful lights,
+              traditional snacks, and the famous Masangin challenge.
+            </p>
+            <span class="destination-tag">Urban</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services-section" id="services">
+      <h2 class="section-title">What's Included</h2>
+      <p class="section-subtitle">
+        Complete tour packages with everything you need
+      </p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🚐</div>
+          <h3>Transportation</h3>
+          <p>
+            Comfortable air-conditioned vehicle with experienced driver for your
+            entire journey.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👨‍🏫</div>
+          <h3>Professional Guide</h3>
+          <p>
+            Friendly and knowledgeable local guides who share fascinating
+            stories and insights.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🍽️</div>
+          <h3>Meals Included</h3>
+          <p>Enjoy authentic local cuisine as part of your tour experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="section info-section">
+      <h2 class="section-title">Important Information</h2>
+      <div class="info-cards">
+        <div class="info-card">
+          <h3>📅 Advance Booking Required</h3>
+          <p>
+            Please book your tour at least 24-48 hours in advance to ensure
+            availability and proper arrangements.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>📍 Meeting Point</h3>
+          <p>
+            We'll confirm the exact meeting location upon booking confirmation.
+            Convenient pickup options available.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>💰 Flexible Packages</h3>
+          <p>
+            Choose single destination or combine multiple locations for better
+            value. Custom itineraries available!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section booking-section" id="booking">
+      <h2 class="section-title">Book Your Adventure</h2>
+      <p class="section-subtitle">
+        Fill out the form below and we'll get back to you shortly
+      </p>
+
+      <div class="booking-container">
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" name="name" required placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input
+                type="tel"
+                name="phone"
+                required
+                placeholder="e.g., 081234567890"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+          </div>
+        </form>
+      </div>
+    </section>
+  </body>
+</html>
